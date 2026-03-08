@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#1a1a1a" rx="8"/>
+  <g fill="#ffffff">
+    <!-- QR code pattern -->
+    <rect x="14" y="14" width="10" height="10"/>
+    <rect x="40" y="14" width="10" height="10"/>
+    <rect x="14" y="40" width="10" height="10"/>
+    
+    <!-- Inner squares -->
+    <rect x="17" y="17" width="4" height="4" fill="#1a1a1a"/>
+    <rect x="43" y="17" width="4" height="4" fill="#1a1a1a"/>
+    <rect x="17" y="43" width="4" height="4" fill="#1a1a1a"/>
+    
+    <!-- Center pattern -->
+    <rect x="28" y="28" width="8" height="8"/>
+    <rect x="28" y="22" width="4" height="4"/>
+    <rect x="36" y="22" width="4" height="4"/>
+    <rect x="28" y="38" width="4" height="4"/>
+    <rect x="36" y="38" width="4" height="4"/>
+    <rect x="22" y="28" width="4" height="8"/>
+    <rect x="38" y="28" width="4" height="8"/>
+  </g>
+</svg>
