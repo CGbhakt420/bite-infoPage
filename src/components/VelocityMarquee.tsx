@@ -1,5 +1,5 @@
 const VelocityMarquee = () => {
-  const text = "DIGITAL DINING REIMAGINED • FASTER TURNOVER • HIGHER TIPS • ";
+  const text = "DIGITAL DINING REIMAGINED • FASTER TURNOVER • HIGHER TIPS • FATTER MARGINS • ";
   const repeated = text.repeat(6);
 
   return (
