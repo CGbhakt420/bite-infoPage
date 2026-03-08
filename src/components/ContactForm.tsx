@@ -3,6 +3,7 @@ import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { z } from "zod";
+import { toast } from "sonner";
 
 const contactSchema = z.object({
   restaurantName: z.string().trim().min(1, "Restaurant name is required").max(100),
@@ -28,8 +29,9 @@ const ContactForm = ({ isOpen, onClose }: ContactFormProps) => {
     message: "",
   });
   const [errors, setErrors] = useState<Partial<Record<keyof ContactData, string>>>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const result = contactSchema.safeParse(formData);
     if (!result.success) {
@@ -42,8 +44,64 @@ const ContactForm = ({ isOpen, onClose }: ContactFormProps) => {
       return;
     }
     setErrors({});
-    console.log("Form submitted:", result.data);
-    onClose();
+    setIsSubmitting(true);
+
+    try {
+      // Send email using FormSubmit
+      const response = await fetch("https://formsubmit.co/ajax/sumitshekhar@dequeue.co.in", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          restaurant_name: formData.restaurantName,
+          your_name: formData.yourName,
+          email: formData.email,
+          phone: formData.phone,
+          message: formData.message,
+          _subject: `New Demo Request - ${formData.restaurantName}`,
+          _template: "table",
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to submit request");
+      }
+
+      toast.success(
+        <div className="flex flex-col">
+          <span className="font-bold uppercase text-black tracking-wide">Request Submitted</span>
+          <span className="text-gray-800 font-medium mt-1">Your demo request has been sent successfully. We'll contact you shortly.</span>
+        </div>,
+        {
+          className: "bg-white border-2 border-black rounded-none shadow-[4px_4px_0px_0px_rgba(227,73,46,0.3)] p-4",
+          duration: 4000,
+        }
+      );
+
+      // Reset form
+      setFormData({
+        restaurantName: "",
+        yourName: "",
+        email: "",
+        phone: "",
+        message: "",
+      });
+      onClose();
+    } catch (error) {
+      toast.error(
+        <div className="flex flex-col">
+          <span className="font-bold uppercase text-white tracking-wide">Submission Failed</span>
+          <span className="text-white font-medium mt-1">Failed to submit request. Please try again.</span>
+        </div>,
+        {
+          className: "bg-[#E04D36] text-white border-2 border-black rounded-none shadow-[4px_4px_0px_0px_rgba(227,73,46,0.5)] p-4",
+          duration: 4000,
+        }
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const updateField = (field: keyof ContactData, value: string) => {
@@ -55,7 +113,7 @@ const ContactForm = ({ isOpen, onClose }: ContactFormProps) => {
     { key: "restaurantName", label: "Restaurant Name", type: "text", placeholder: "e.g. Chez Laurent" },
     { key: "yourName", label: "Your Name", type: "text", placeholder: "e.g. Jean Dupont" },
     { key: "email", label: "Email", type: "email", placeholder: "you@restaurant.com" },
-    { key: "phone", label: "Phone Number", type: "tel", placeholder: "+1 (555) 123-4567" },
+    { key: "phone", label: "Phone Number", type: "tel", placeholder: "+91 9876543210" },
     { key: "message", label: "Message", type: "text", placeholder: "Tell us about your restaurant...", isTextarea: true },
   ];
 
@@ -112,8 +170,13 @@ const ContactForm = ({ isOpen, onClose }: ContactFormProps) => {
                     )}
                   </div>
                 ))}
-                <Button variant="brutal" type="submit" className="w-full py-6 text-base">
-                  Submit Request
+                <Button 
+                  variant="brutal" 
+                  type="submit" 
+                  className="w-full py-6 text-base"
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? "Submitting..." : "Submit Request"}
                 </Button>
               </form>
             </div>

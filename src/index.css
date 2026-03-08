@@ -70,3 +70,34 @@
     @apply w-full bg-card border-2 border-foreground px-4 py-3 font-sans text-sm placeholder:text-muted-foreground focus:outline-none focus:border-accent transition-colors;
   }
 }
+
+/* Culinary Brutalism Toast Styles */
+[data-sonner-toast] {
+  animation: toastSlideIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+@keyframes toastSlideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+[data-sonner-toast][data-swiping="true"] {
+  transition: transform 0.1s ease-out;
+}
+
+[data-sonner-toast][data-swiped="true"] {
+  animation: toastSlideOut 0.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes toastSlideOut {
+  to {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+}
