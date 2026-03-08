@@ -6,6 +6,9 @@ import VelocityMarquee from "@/components/VelocityMarquee";
 import RoiSection from "@/components/RoiSection";
 import FeaturesGrid from "@/components/FeaturesGrid";
 import DualScrollShowcase from "@/components/DualScrollShowcase";
+import ComparisonTable from "@/components/ComparisonTable";
+import KitchenTicker from "@/components/KitchenTicker";
+import TestimonialMarquee from "@/components/TestimonialMarquee";
 import Footer from "@/components/Footer";
 
 const Index = () => {
@@ -30,6 +33,9 @@ const Index = () => {
       <DualScrollShowcase />
       <FeaturesGrid />
       <RoiSection />
+      <ComparisonTable />
+      <KitchenTicker />
+      <TestimonialMarquee />
       <Footer onCtaClick={handleCtaClick} />
     </div>
   );
