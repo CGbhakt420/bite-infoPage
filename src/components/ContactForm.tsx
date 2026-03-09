@@ -48,7 +48,7 @@ const ContactForm = ({ isOpen, onClose }: ContactFormProps) => {
 
     try {
       // Send email using FormSubmit
-      const response = await fetch("https://formsubmit.co/ajax/sumitshekhar@dequeue.co.in", {
+      const response = await fetch("https://formsubmit.co/ajax/info@dequeue.co.in", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
