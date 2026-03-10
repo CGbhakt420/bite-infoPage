@@ -24,11 +24,11 @@ const Footer = ({ onCtaClick }: FooterProps) => {
 
         <div className="mt-20 flex flex-col md:flex-row justify-between items-start md:items-end gap-8">
           <p className="font-mono text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Dequeue-Bite. All rights reserved.
+            © {new Date().getFullYear()} Dequeue Retail Technologies Pvt Ltd. All rights reserved.
           </p>
           <div className="flex gap-8 font-mono text-sm uppercase">
-            <a href="#" className="hover:text-accent transition-colors">Privacy</a>
-            <a href="#" className="hover:text-accent transition-colors">Terms</a>
+            <a href="/privacy-policy" className="hover:text-accent transition-colors">Privacy</a>
+            <a href="/terms-and-conditions" className="hover:text-accent transition-colors">Terms</a>
             <a href="#" className="hover:text-accent transition-colors">Contact</a>
           </div>
         </div>
