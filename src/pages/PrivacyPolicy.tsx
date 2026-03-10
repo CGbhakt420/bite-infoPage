@@ -134,9 +134,9 @@ const PrivacyPolicy = () => {
             </p>
             <div className="bg-muted p-4 rounded-lg">
               <p><strong>Dequeue Retail Technologies Pvt Ltd</strong></p>
-              <p>Email: privacy@bite.com</p>
-              <p>Phone: [Your contact number]</p>
-              <p>Address: [Your business address]</p>
+              <p>Email: info@dequeue.co.in</p>
+              <p>Phone: 9142845094</p>
+              {/* <p>Address: [Your business address]</p> */}
             </div>
           </section>
         </div>

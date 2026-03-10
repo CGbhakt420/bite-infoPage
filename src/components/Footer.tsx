@@ -27,7 +27,7 @@ const Footer = ({ onCtaClick }: FooterProps) => {
             © {new Date().getFullYear()} Dequeue Retail Technologies Pvt Ltd. All rights reserved.
           </p>
           <div className="flex gap-8 font-mono text-sm uppercase">
-            <a href="/privacy-policy" className="hover:text-accent transition-colors">Privacy</a>
+            <a href="/privacy" className="hover:text-accent transition-colors">Privacy</a>
             <a href="/terms-and-conditions" className="hover:text-accent transition-colors">Terms</a>
             <a href="#" className="hover:text-accent transition-colors">Contact</a>
           </div>
