@@ -12,3 +12,5 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://info.bite.dequeue.co.in/sitemap.xml
