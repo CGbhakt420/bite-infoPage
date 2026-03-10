@@ -1,14 +1,18 @@
 import { Button } from "@/components/ui/button";
+import { useLocation } from "react-router-dom";
 
 interface NavbarProps {
   onCtaClick: () => void;
 }
 
 const Navbar = ({ onCtaClick }: NavbarProps) => {
+  const location = useLocation();
+  const isHome = location.pathname === "/";
+
   const links = [
-    { label: "How it Works", href: "#workflow" },
-    { label: "ROI", href: "#roi" },
-    { label: "Features", href: "#features" },
+    { label: "How it Works", hash: "#workflow" },
+    { label: "ROI", hash: "#roi" },
+    { label: "Features", hash: "#features" },
   ];
 
   return (
@@ -22,10 +26,12 @@ const Navbar = ({ onCtaClick }: NavbarProps) => {
           {links.map((link) => (
             <a
               key={link.label}
-              href={link.href}
+              href={isHome ? link.hash : `/${link.hash}`}
               onClick={(e) => {
+                if (!isHome) return;
                 e.preventDefault();
-                document.querySelector(link.href)?.scrollIntoView({ behavior: "smooth" });
+                window.history.replaceState(null, "", link.hash);
+                document.querySelector(link.hash)?.scrollIntoView({ behavior: "smooth" });
               }}
               className="px-4 py-2 text-sm font-bold uppercase tracking-wide text-foreground hover:bg-foreground hover:text-primary-foreground transition-none"
             >
@@ -37,10 +43,19 @@ const Navbar = ({ onCtaClick }: NavbarProps) => {
         <Button
           variant="brutal-outline"
           size="sm"
-          onClick={onCtaClick}
+          asChild
           className="text-xs hover:bg-accent hover:text-accent-foreground transition-none"
         >
-          Book Demo
+          <a
+            href={isHome ? "#contact" : "/#contact"}
+            onClick={() => {
+              if (!isHome) return;
+              window.history.replaceState(null, "", "#contact");
+              onCtaClick();
+            }}
+          >
+            Book Demo
+          </a>
         </Button>
       </div>
     </nav>

@@ -1,5 +1,6 @@
-import { useState, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Helmet } from "react-helmet-async";
+import { useLocation } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import ContactForm from "@/components/ContactForm";
@@ -15,6 +16,7 @@ import Footer from "@/components/Footer";
 const Index = () => {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const formRef = useRef<HTMLDivElement>(null);
+  const location = useLocation();
 
   const handleCtaClick = () => {
     setIsFormOpen(true);
@@ -22,6 +24,23 @@ const Index = () => {
       formRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
     }, 100);
   };
+
+  useEffect(() => {
+    if (!location.hash) return;
+    if (location.hash === "#contact") {
+      setIsFormOpen(true);
+      setTimeout(() => {
+        formRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 100);
+      return;
+    }
+
+    const target = document.querySelector(location.hash);
+    if (!target) return;
+    setTimeout(() => {
+      target.scrollIntoView({ behavior: "smooth" });
+    }, 0);
+  }, [location.hash]);
 
   return (
     <div className="min-h-screen bg-background">
@@ -56,7 +75,7 @@ const Index = () => {
       </Helmet>
       <Navbar onCtaClick={handleCtaClick} />
       <HeroSection onCtaClick={handleCtaClick} />
-      <div ref={formRef}>
+      <div ref={formRef} id="contact">
         <ContactForm isOpen={isFormOpen} onClose={() => setIsFormOpen(false)} />
       </div>
       <VelocityMarquee />
